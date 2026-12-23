@@ -8,8 +8,7 @@
   <meta name="description" content="Layer guitar, vocals and harmonies on four tracks. Mix your takes with tape echo and room reverb, then share a stereo WAV from your iPhone.">
   <link rel="canonical" href="https://phfilip.com/spool/">
   <link rel="icon" href="assets/spool.png">
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="site.css?v=store">
 </head>
 <body class="home">
   <header>
@@ -23,28 +22,12 @@
     <section class="intro" aria-label="Spool for iPhone">
       <h1><span class="stripes" aria-hidden="true"></span>Spool</h1>
       <p>A little room to record.</p>
-      <button id="explore" aria-haspopup="dialog">Explore the app <span aria-hidden="true">→</span></button>
+      <!-- Replace the placeholder with Spool’s listing URL at launch. -->
+      <a class="store-link" href="#coming-soon">
+        <img src="assets/app-store.svg" alt="Download on the App Store" width="153" height="51">
+      </a>
+      <span id="coming-soon" tabindex="-1">Coming soon to the App Store.</span>
     </section>
   </main>
-
-  <dialog aria-label="Explore Spool">
-    <form method="dialog"><button class="close" aria-label="Close tour">×</button></form>
-    <div class="tour">
-      <div class="screens">
-        <img src="assets/recorder.webp" alt="Four channels with individual faders below the tape reels" width="780" height="1524">
-        <img hidden src="assets/effects.webp" alt="The effects rack with controls for reverb, tape echo and saturation" width="780" height="1524">
-      </div>
-      <div class="details">
-        <div class="choices" role="group" aria-label="App previews">
-          <button aria-pressed="true">Recorder</button>
-          <button aria-pressed="false">Effects</button>
-        </div>
-        <div aria-live="polite">
-          <p>Start with a guitar part. Sing over it, double a line, then bring up the room mic. Keep every take and choose your favorite for the mix.</p>
-          <p hidden>Add a little room reverb, tape echo or saturation. Your original takes stay clean, so you can change the sound right up to the final WAV.</p>
-        </div>
-      </div>
-    </div>
-  </dialog>
 </body>
 </html>
