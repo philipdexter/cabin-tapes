@@ -56,19 +56,25 @@ header a { text-decoration: none; min-height: 44px; }
 header a:hover, header [aria-current] { text-decoration: underline; }
 .brand { text-transform: uppercase; letter-spacing: .12em; }
 
-.home, .home main {
+.home {
   display: flex;
   flex-direction: column;
 }
 .home main {
   flex: 1;
-  padding-block: 3.5rem clamp(5rem, 18svh, 13rem);
-  align-items: flex-start;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-block: 2rem 7svh;
 }
-.intro { margin-block: auto; }
+.intro {
+  width: 44%;
+  text-align: center;
+  text-shadow: 0 2px 10px #180e07b3;
+}
 h1 {
   margin: 0;
-  font: italic 700 clamp(6rem, 10.1vw, 11rem)/1 "Times New Roman", Times, serif;
+  font: italic 700 clamp(4rem, min(10.1vw, 15svh), 11rem)/1 "Times New Roman", Times, serif;
   letter-spacing: -.055em;
 }
 .stripes {
@@ -82,11 +88,12 @@ h1 {
     #fa802c 36% 63%, transparent 63% 72%, #ed4924 72%);
 }
 .intro p {
-  margin: 1.4rem 0 2.1rem;
-  font-size: clamp(1rem, 1.32vw, 1.375rem);
+  margin: 2svh 0 3svh;
+  font-size: clamp(.85rem, 1.32vw, 1.375rem);
   letter-spacing: -.035em;
 }
 #explore {
+  margin-inline: auto;
   padding: .8rem 1.2rem;
   gap: 1.25rem;
   border-radius: .35rem;
@@ -136,20 +143,24 @@ body.article::before { opacity: .21; }
 .prose h2 { font-size: 1.05rem; margin-top: 2.25rem; color: var(--orange); }
 .prose a { overflow-wrap: anywhere; }
 
-@media (max-aspect-ratio: 1/1) {
-  body::before {
+@media (min-width: 48rem) and (max-aspect-ratio: 1/1) {
+  .home::before { background-position: 52% center; }
+  .home main { padding-bottom: 10svh; }
+}
+@media (max-aspect-ratio: 2/3), (max-width: 48rem) and (max-aspect-ratio: 1/1) {
+  .home::before {
+    --photo-height: clamp(68%, 105% - 13rem, 79%);
     background:
-      linear-gradient(#0e0e0ee8, #130e0a9c 33%, transparent 60%, #100c0980 79%, #100c09ef),
-      url("assets/cabin.webp") 34% center / cover no-repeat;
+      linear-gradient(#0e0e0ed9, transparent 30%, transparent 52%, #100c09 var(--photo-height)),
+      url("assets/cabin.webp") 34% top / auto var(--photo-height) no-repeat;
   }
-  .home main { padding-top: 9svh; }
-  .intro { margin-block: 0; }
+  .intro { width: 100%; }
 }
 @media (max-width: 42rem) {
   header { font-size: .75rem; }
   .brand { letter-spacing: .065em; }
   body { padding-inline: 5vw; }
-  h1 { font-size: clamp(4rem, 25vw, 7.5rem); }
+  h1 { font-size: clamp(4rem, min(25vw, 13svh), 7.5rem); }
   .intro p { font-size: clamp(.85rem, 4vw, 1.1rem); margin: 1rem 0 1.4rem; }
   .article nav { gap: .9rem; }
   .article header { flex-wrap: wrap; height: auto; padding-block: .6rem; }
