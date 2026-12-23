@@ -66,9 +66,10 @@ header a:hover, header [aria-current] { text-decoration: underline; }
 }
 h1 {
   margin: 0;
-  font: italic 700 clamp(4rem, min(10.1vw, 15svh), 11rem)/1 "Times New Roman", Times, serif;
+  font: italic 700 min(6.6vw, 11svh, 6.75rem)/1 "Times New Roman", Times, serif;
   letter-spacing: -.055em;
 }
+.intro h1 { white-space: nowrap; }
 .stripes {
   display: inline-block;
   vertical-align: -.005em;
@@ -166,12 +167,12 @@ body.article::before { opacity: .21; }
   }
   .player { width: min(100%, 20rem); }
   .intro { width: 100%; }
+  .intro h1 { font-size: min(15.7vw, 10svh, 6.75rem); }
 }
 @media (max-width: 42rem) {
   header { font-size: .75rem; }
   .brand { letter-spacing: .065em; }
   body { padding-inline: 5vw; }
-  h1 { font-size: clamp(4rem, min(25vw, 13svh), 7.5rem); }
   .intro p { font-size: clamp(.85rem, 4vw, 1.1rem); margin: 1rem 0 1.4rem; }
   .article nav { gap: .9rem; }
   .article header { flex-wrap: wrap; height: auto; padding-block: .6rem; }
