@@ -140,7 +140,7 @@ body.article::before { opacity: .21; }
   body::before {
     background:
       linear-gradient(#0e0e0ee8, #130e0a9c 33%, transparent 60%, #100c0980 79%, #100c09ef),
-      url("assets/cabin.webp") 74% center / cover no-repeat;
+      url("assets/cabin.webp") 34% center / cover no-repeat;
   }
   .home main { padding-top: 9svh; }
   .intro { margin-block: 0; }
