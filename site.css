@@ -55,7 +55,7 @@ header a:hover, header [aria-current] { text-decoration: underline; }
 .home main {
   flex: 1;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: flex-end;
   padding-block: 2rem 7svh;
 }
@@ -89,6 +89,56 @@ h1 {
 #coming-soon { display: none; }
 #coming-soon:target { display: block; margin-top: .75rem; font-size: .8rem; }
 
+.player {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(48%, 22rem);
+}
+#play {
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  color: inherit;
+  flex: none;
+  width: 3.15rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #fff3dacc;
+  display: grid;
+  place-items: center;
+}
+#play:hover { color: var(--orange); border-color: currentColor; }
+#play::before {
+  content: "";
+  border-block: 8px solid transparent;
+  border-left: 13px solid;
+  margin-left: 4px;
+}
+#play.playing::before {
+  margin: 0;
+  height: 15px;
+  width: 5px;
+  border: solid;
+  border-width: 0 4px;
+}
+.track { flex: 1; }
+#time { display: block; font-size: .75rem; color: #ecddc7; }
+.seek { position: relative; }
+.seek input {
+  position: absolute;
+  inset: -6px 0;
+  width: 100%;
+  height: 44px;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.seek:focus-within { outline: 1px dotted var(--paper); }
+.wave { display: flex; justify-content: space-between; align-items: center; height: 32px; }
+.wave i { width: .72%; min-height: 2px; background: #fff3dabd; }
+.wave .played { background: var(--orange); }
+
 .prose p { font: 1.1rem/1.55 system-ui, sans-serif; }
 
 body.article::before { opacity: .21; }
@@ -105,9 +155,16 @@ body.article::before { opacity: .21; }
   .home::before {
     --photo-height: clamp(68%, 105% - 13rem, 79%);
     background:
-      linear-gradient(#0e0e0ed9, transparent 30%, transparent 52%, #100c09 var(--photo-height)),
+      linear-gradient(#0e0e0ed9, #100c098c 23%, transparent 36%, transparent 52%, #100c09 var(--photo-height)),
       url("assets/cabin.webp") 34% top / auto var(--photo-height) no-repeat;
   }
+  .home main {
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4svh;
+    gap: 2rem;
+  }
+  .player { width: min(100%, 20rem); }
   .intro { width: 100%; }
 }
 @media (max-width: 42rem) {

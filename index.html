@@ -8,7 +8,8 @@
   <meta name="description" content="Layer guitar, vocals and harmonies on four tracks. Mix your takes with tape echo and room reverb, then share a stereo WAV from your iPhone.">
   <link rel="canonical" href="https://phfilip.com/spool/">
   <link rel="icon" href="assets/spool.png">
-  <link rel="stylesheet" href="site.css?v=store">
+  <link rel="stylesheet" href="site.css?v=theme">
+  <script src="site.js?v=clean" defer></script>
 </head>
 <body class="home">
   <header>
@@ -19,6 +20,18 @@
     </nav>
   </header>
   <main>
+    <section class="player" aria-label="Audio player">
+      <audio src="assets/sample.mp3?v=clean" preload="metadata"></audio>
+      <button id="play" aria-label="Play"></button>
+      <div class="track">
+        <span id="time">0:00 / 0:31</span>
+        <div class="seek">
+          <div class="wave" aria-hidden="true"></div>
+          <input type="range" min="0" max="30.628" value="0" step="0.01" aria-label="Playback position">
+        </div>
+      </div>
+    </section>
+
     <section class="intro" aria-label="Spool for iPhone">
       <h1><span class="stripes" aria-hidden="true"></span>Spool</h1>
       <p>A little room to record.</p>
