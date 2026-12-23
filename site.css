@@ -1,0 +1,161 @@
+@font-face {
+  font-family: "Plex Mono";
+  font-weight: 500;
+  src: url("assets/IBMPlexMono-Medium.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --paper: #fff3da;
+  --orange: #ff8a40;
+  --mono: "Plex Mono", Menlo, monospace;
+  color: var(--paper);
+  background: #181511;
+  font: 500 1rem/1.5 var(--mono);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding-inline: max(6vw, (100vw - 90rem) / 2);
+  min-height: 100svh;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(#110e0bb3, transparent 20%, transparent 65%, #0c0907ad),
+    linear-gradient(90deg, #0d0a0873, transparent 65%),
+    url("assets/cabin.webp") 55% center / cover no-repeat;
+}
+a, button { color: inherit; }
+a { text-underline-offset: .3em; }
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+}
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 5px; }
+header, nav, header a, #explore, .choices {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  height: clamp(4.5rem, 11svh, 6.25rem);
+  border-bottom: 1px solid #fff3da42;
+  font-size: .85rem;
+}
+nav { gap: clamp(1.25rem, 3vw, 2.75rem); }
+header a { text-decoration: none; min-height: 44px; }
+header a:hover, header [aria-current] { text-decoration: underline; }
+.brand { text-transform: uppercase; letter-spacing: .12em; }
+
+.home, .home main {
+  display: flex;
+  flex-direction: column;
+}
+.home main {
+  flex: 1;
+  padding-block: 3.5rem clamp(5rem, 18svh, 13rem);
+  align-items: flex-start;
+}
+.intro { margin-block: auto; }
+h1 {
+  margin: 0;
+  font: italic 700 clamp(6rem, 10.1vw, 11rem)/1 "Times New Roman", Times, serif;
+  letter-spacing: -.055em;
+}
+.stripes {
+  display: inline-block;
+  vertical-align: -.005em;
+  width: .65em;
+  height: .66em;
+  transform: skewX(-20deg);
+  margin: 0 .19em 0 .12em;
+  background: linear-gradient(90deg, #ffbb4b 27%, transparent 27% 36%,
+    #fa802c 36% 63%, transparent 63% 72%, #ed4924 72%);
+}
+.intro p {
+  margin: 1.4rem 0 2.1rem;
+  font-size: clamp(1rem, 1.32vw, 1.375rem);
+  letter-spacing: -.035em;
+}
+#explore {
+  padding: .8rem 1.2rem;
+  gap: 1.25rem;
+  border-radius: .35rem;
+  color: #201911;
+  background: var(--paper);
+  font-size: .875rem;
+  box-shadow: inset 0 -3px #24180e33, 0 2px 6px #0004;
+}
+#explore span { font: 1.35rem/1 Arial, sans-serif; }
+#explore:hover { background: #ffdb9d; }
+#explore:active { transform: translateY(2px); }
+
+dialog {
+  color: var(--paper);
+  background: #211e19;
+  border: 1px solid #fff3da40;
+  border-radius: 1rem;
+  width: min(92vw, 46rem);
+  padding: 2.5rem;
+}
+dialog::backdrop { background: #080605cc; }
+.close {
+  position: absolute;
+  top: .4rem;
+  right: .4rem;
+  width: 44px;
+  height: 44px;
+  font: 1.8rem/1 Arial, sans-serif;
+}
+.tour { display: flex; align-items: center; gap: 2.25rem; }
+.screens img {
+  width: min(34vw, 36svh, 18rem);
+  height: auto;
+  border-radius: .75rem;
+  box-shadow: 0 8px 24px #0006;
+  vertical-align: middle;
+}
+.choices { gap: 1rem; }
+.choices button { font-size: .87rem; min-height: 44px; }
+.choices [aria-pressed="true"], .choices button:hover, .close:hover { color: var(--orange); }
+.choices [aria-pressed="true"] { text-decoration: underline; text-underline-offset: .4em; }
+.details p, .prose p { font: 1.1rem/1.55 system-ui, sans-serif; }
+
+body.article::before { opacity: .21; }
+.prose { padding-block: 4rem; max-width: 38rem; }
+.prose h1 { font-size: clamp(3rem, 6vw, 5rem); }
+.prose h2 { font-size: 1.05rem; margin-top: 2.25rem; color: var(--orange); }
+.prose a { overflow-wrap: anywhere; }
+
+@media (max-aspect-ratio: 1/1) {
+  body::before {
+    background:
+      linear-gradient(#0e0e0ee8, #130e0a9c 33%, transparent 60%, #100c0980 79%, #100c09ef),
+      url("assets/cabin.webp") 74% center / cover no-repeat;
+  }
+  .home main { padding-top: 9svh; }
+  .intro { margin-block: 0; }
+}
+@media (max-width: 42rem) {
+  header { font-size: .75rem; }
+  .brand { letter-spacing: .065em; }
+  body { padding-inline: 5vw; }
+  h1 { font-size: clamp(4rem, 25vw, 7.5rem); }
+  .intro p { font-size: clamp(.85rem, 4vw, 1.1rem); margin: 1rem 0 1.4rem; }
+  .article nav { gap: .9rem; }
+  .article header { flex-wrap: wrap; height: auto; padding-block: .6rem; }
+  dialog { padding: 1rem 1.25rem; }
+  .tour { flex-direction: column; gap: .5rem; }
+  .screens img { width: min(24svh, 62vw); }
+  .choices { justify-content: center; }
+  .details p { font-size: 1rem; margin: .5rem 0; }
+}
